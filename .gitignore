@@ -1,0 +1,58 @@
+# Composer dependencies
+/vendor/
+
+# Environment and configuration
+.env
+*.local.php
+app/config/*.local.php
+
+# Database files (SQLite)
+*.db
+!app/database/.htaccess
+
+# Temporary files
+/tmp/*
+!/tmp/.gitkeep
+app/output/*
+!app/output/.gitignore
+
+# Uploaded files
+/files/*
+!/files/.gitkeep
+!/files/images/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+/storage/logs/*
+
+# Cache
+/storage/cache/*
+
+# Session files
+sess_*
+
+# Backup files
+*.bak
+*.backup
+
+# Distribution files (should be renamed for use)
+# rest.php
+# rest-secure.php
+# soap.php
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
