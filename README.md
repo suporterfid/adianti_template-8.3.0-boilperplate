@@ -39,6 +39,8 @@ The following environment variables are configured in `docker-compose.yml`:
 - `DATABASE_USER`: admin
 - `DATABASE_PASSWORD`: admin
 
+**⚠️ Security Note**: The default credentials (admin/admin) are intended for development only. Change these values in `docker-compose.yml` for production deployments.
+
 ### Useful Commands
 
 ```bash
