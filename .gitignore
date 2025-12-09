@@ -56,3 +56,7 @@ sess_*
 .Spotlight-V100
 .Trashes
 ehthumbs.db
+
+# Docker
+postgres_data/
+pgadmin_data/

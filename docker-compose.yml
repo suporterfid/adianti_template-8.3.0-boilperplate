@@ -1,0 +1,52 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile-db
+    container_name: adianti_db
+    environment:
+      POSTGRES_DB: adianti
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./app/database:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: adianti_app
+    depends_on:
+      - db
+    environment:
+      DATABASE_HOST: adianti_db
+      DATABASE_NAME: adianti
+      DATABASE_USER: admin
+      DATABASE_PASSWORD: admin
+    volumes:
+      - .:/var/www/html
+      - ./php/php.ini:/usr/local/etc/php/php.ini
+    ports:
+      - "8080:80"
+
+  pgadmin:
+    image: dpage/pgadmin4:9.10.0
+    container_name: adianti_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "True"
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./servers.json:/pgadmin4/servers.json
+
+volumes:
+  postgres_data:
+  pgadmin_data:

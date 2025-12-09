@@ -1,0 +1,14 @@
+{
+    "Servers": {
+        "1": {
+            "Name": "Adianti DB",
+            "Group": "Servers",
+            "Host": "adianti_db",
+            "Port": 5432,
+            "MaintenanceDB": "adianti",
+            "Username": "admin",
+            "SSLMode": "prefer",
+            "PassFile": "/pgadmin4/pgpass"
+        }
+    }
+}

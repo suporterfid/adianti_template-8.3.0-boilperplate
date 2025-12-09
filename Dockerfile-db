@@ -1,0 +1,14 @@
+# Use official PostgreSQL image
+FROM postgres:17
+
+# Set environment variables (change as needed)
+ENV POSTGRES_DB=adianti
+ENV POSTGRES_USER=admin
+ENV POSTGRES_PASSWORD=admin
+
+# Create directory for SQL scripts and copy all files from app/database
+RUN mkdir -p /docker-entrypoint-initdb.d
+COPY app/database/*.sql /docker-entrypoint-initdb.d/
+
+# Expose default PostgreSQL port
+EXPOSE 5432
